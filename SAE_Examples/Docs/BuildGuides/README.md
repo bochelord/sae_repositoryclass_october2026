@@ -1,7 +1,9 @@
 # SAE Examples: Blueprint build guides
 
 Eight small Blueprints for an intro class to visual scripting in Unreal Engine 5.8.
-Each one shows a single idea, has no parent class, and is built from scratch in the editor.
+Each one shows a single idea, has no parent class, and is built by hand in the editor.
+A finished sample of each is included as a starting point; see
+[Samples in the project](#samples-in-the-project).
 
 Do the setup first, then the lessons in order: later lessons reuse earlier ones.
 
@@ -64,24 +66,55 @@ These are simplified rewrites of Epic's Content Examples project
 | 7 | The nine `BP_EnhancedInput_CowDemo_*` Blueprints | Modifiers, trigger states, injection |
 | 8 | `BP_Button_*` and `BP_Double_Doors` | Interfaces, dispatchers |
 
-## Status
+## Samples in the project
 
-Lessons 1, 2 and 3 exist in the project as working Blueprints, built by the scripts in
-`Tools/` and checked by running the test maps in `Content/SAE/Maps` as a game:
+The guides are meant to be followed by hand in the editor. The project also contains a
+finished sample of every lesson, to open, read and use as a starting point or as a
+reference when your own version does not behave.
+
+| Lesson | Sample Blueprints | Demo level (`Content/SAE/Maps`) |
+|---|---|---|
+| 1 | `01_HelloWorld/BP_HelloWorld` | `L_Demo_01_HelloWorld` |
+| 2 | `02_BlinkingLight/BP_BlinkingLight` | `L_Demo_02_BlinkingLight` |
+| 3 | `03_Door/BP_Door` | `L_Demo_03_Door` |
+| 4 | `04_Pickup/BP_Pickup` | `L_Demo_04_Pickup` |
+| 5 | `05_DamageZone/BP_DamageZone` | `L_Demo_05_DamageZone` |
+| 6 | `06_SpeedZones/BP_SpeedZone`, `BP_StopZone` | `L_Demo_06_SpeedZones` |
+| 6b, 7b | `06_SpeedZones/BP_SpeedZone_Robust` | `L_Demo_06b_07b_Robust` |
+| 7 | `07_SprintKey/IA_Sprint` | `L_Demo_07_SprintKey` |
+| 8 | `08_ButtonOpensDoor/BP_Button`, `BP_Door_Lesson8` | `L_Demo_08_ButtonOpensDoor` |
+
+Open a demo level and press Play to see the sample working. Screenshots of each level
+are in `Docs/DemoScreenshots`.
+
+### Working alongside the samples
+
+- To build a lesson yourself without losing the sample, give yours a different name,
+  for example `BP_Door_Mine`, and place it in the demo level next to the sample.
+- The player is a stand-in character, `TempCharacter/BP_Temp3rdPersonCharacter` (see
+  [setup](00_Setup.md)). It already contains the character side of lessons 4, 5 and 7:
+  `Score`, `Health`, `ChangeHealth` and the sprint key. Open it to read them, or build
+  them yourself on a copy.
+- `BP_Temp3rdPersonCharacter_Robust` is the same character with the lesson 6b and 7b
+  speed system. `L_Demo_06b_07b_Robust` uses it through `BP_TempGameMode_Robust`.
+
+### Where a sample differs from its guide
+
+- **Lessons 3 and 8, the doors:** the samples use FInterp To on Tick, not a Timeline.
+  The guides build the Timeline version; see lesson 3.
+- **Lesson 8:** the sample door is a separate Blueprint, `BP_Door_Lesson8`, so the
+  lesson 3 door stays as it was. The guide changes `BP_Door` directly.
+- **Character names:** the guides say `BP_ThirdPersonCharacter`, `IMC_Default` and
+  `IA_Move`, the names in Epic's Third Person pack. The samples use the stand-in names
+  listed in [setup](00_Setup.md).
+
+### What has been checked
+
+Each sample was run in its demo level:
 
 - `BP_HelloWorld` prints its message on BeginPlay.
-- `BP_BlinkingLight` was seen on, off, on at the expected times.
-- `BP_Door` swings to 90 degrees after a character enters its trigger. It uses
-  FInterp To on Tick, not a Timeline; see lesson 3.
-
-- `BP_Temp3rdPersonCharacter` (stand-in for Epic's third person character, see
-  [setup](00_Setup.md)) was spawned by `BP_TempGameMode` and moved with W, turned with D
-  and jumped with Space, using simulated key presses. Mouse look was not tested.
-
-Lessons 4 to 8 also exist as working Blueprints (`Tools/make_lessons_4_8.py`, with the
-character side in `Tools/make_temp_character.py`). Each was checked by running its demo
-level as a game with simulated key presses:
-
+- `BP_BlinkingLight` turns on and off at its Blink Interval.
+- `BP_Door` swings to 90 degrees when the character walks up to it.
 - `BP_Pickup`: Score printed 1, 2, 3, 4, 5, then 15 after the Value 10 coin.
 - `BP_DamageZone`: Health printed 75 after one step on the plate. The restart at 0 and
   the healing plate were not run.
@@ -90,16 +123,13 @@ level as a game with simulated key presses:
 - `BP_SpeedZone_Robust` with the robust character, sprinting: 1000, 300 in mud, 600 in
   the overlap, 2000 on the boost pad, 1000 after, 500 on releasing Shift.
 - Sprint (lesson 7): 1000 while Left Shift is held, 500 after.
-- `BP_Button` and `BP_Door_Lesson8`: the door was open in the screenshot taken with the
-  character standing on the button. Stepping off was not run.
-
-Every lesson has a demo level in `Content/SAE/Maps` to open and Play: `L_Demo_01_HelloWorld`
-to `L_Demo_08_ButtonOpensDoor`, with lessons 6b and 7b together in `L_Demo_06b_07b_Robust`
-(that level uses `BP_TempGameMode_Robust`). They are built by `Tools/make_demo_maps.py`;
-screenshots from real runs are in `Docs/DemoScreenshots`. `Tools/build_all.py` runs the
-character, lesson 4 to 8 and demo level scripts in order.
+- `BP_Button` and `BP_Door_Lesson8`: the door opens with the character standing on the
+  button. Stepping off was not run.
+- The stand-in character moves with W A S D and jumps with Space. Mouse look was not
+  checked.
 
 `Content/SAE/Tests` and the `L_Test_*` maps are test fixtures, not class material.
 
-The written steps themselves have not been followed click by click in the 5.8 editor. Menu and asset names from the Third Person content pack may differ slightly
-between engine versions; where that is likely, the guide says so.
+The written steps in the guides have not been followed click by click in the 5.8
+editor. Menu and asset names may differ slightly between engine versions; where that is
+likely, the guide says so.

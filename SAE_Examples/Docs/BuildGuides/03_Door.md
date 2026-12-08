@@ -8,9 +8,7 @@ the player?), and a Timeline for smooth movement.
 
 ## Two versions
 
-The `BP_Door` already in the project was built by script
-(`Tools/make_lessons_2_3.py`). Scripts cannot create Timeline tracks, so that door has
-no Timeline: every Tick it moves a `CurrentAngle` variable towards `OpenAngle` or `0`
+The `BP_Door` sample already in the project has no Timeline: every Tick it moves a `CurrentAngle` variable towards `OpenAngle` or `0`
 with **FInterp To**, and applies it to the `Hinge`. It has the same components and the
 same overlap events as below.
 

@@ -9,7 +9,7 @@ This lesson changes `BP_Door` from lesson 3.
 
 The finished version in the project is a separate Blueprint,
 `SAE/08_ButtonOpensDoor/BP_Door_Lesson8`, so the lesson 3 door stays as it was. Like the
-scripted lesson 3 door it uses FInterp To on Tick, not a Timeline: `OpenDoor` and
+lesson 3 sample door it uses FInterp To on Tick, not a Timeline: `OpenDoor` and
 `CloseDoor` set `bIsOpen` where this guide plays or reverses `TL_Open`.
 
 ## Part A: make the door controllable
